@@ -71,6 +71,9 @@ export const SignupForm = () => {
       >
         {sending ? 'Sending...' : 'Sign up'}
       </button>
+      <p className="text-center text-xs text-slate-500">
+        We use your email only to send VoyagerShell updates, and never share it. Reply to any update to be removed.
+      </p>
       {signup.status === 'error' && (
         <p role="alert" className="text-center text-xs text-red-400">
           {signup.message}
