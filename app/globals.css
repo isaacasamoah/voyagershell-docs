@@ -12,42 +12,14 @@ body {
   background: var(--background);
 }
 
-/* Hide scrollbar but keep functionality */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 }
 
-/* Shipwright change notification animations */
-@keyframes slide-down {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-slide-down {
-  animation: slide-down 0.3s ease-out;
-}
-
-/* Astronaut floating in space — multi-property transforms for zero-gravity feel.
-   Every animation combines translateY + rotate + scale (breathing).
-   Each state has a distinct personality. */
-
-/* idle: gentle bob + slight rotation + breathing. Slow, meditative — "deep exhale" */
+/* Astronaut floating in space: translate, rotate and breathe together.
+   Slow and meditative, a deep exhale. */
 @keyframes float-idle {
   0%, 100% {
     transform: translateY(0) translateX(0) rotate(0deg) scale(1);
@@ -63,41 +35,69 @@ body {
   }
 }
 
-/* celebrating: energetic drift + pronounced rotation + scale bounce. Joyful — "weightless celebration" */
-@keyframes float-celebrating {
-  0%, 100% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-  25% {
-    transform: translate(4px, -8px) rotate(2deg) scale(1.03);
-  }
-  50% {
-    transform: translate(-3px, -12px) rotate(-1.5deg) scale(0.97);
-  }
-  75% {
-    transform: translate(2px, -5px) rotate(1deg) scale(1.02);
-  }
-}
-
-/* error: subtle drift + no rotation + breathing. Subdued — "something's off" */
-@keyframes float-error {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-  50% {
-    transform: translateY(-3px) rotate(0deg) scale(0.98);
-  }
-}
-
 .animate-float-idle {
   will-change: transform;
   animation: float-idle 8s ease-in-out infinite;
 }
 
-.animate-float-celebrating {
-  animation: float-celebrating 4s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-idle {
+    animation: none;
+  }
 }
 
-.animate-float-error {
-  animation: float-error 6s ease-in-out infinite;
+/* Markdown pages. Elements are styled by tag because the Markdown renderer emits plain HTML. */
+@layer components {
+  .doc {
+    @apply text-slate-300 leading-relaxed;
+    overflow-wrap: break-word;
+  }
+  .doc h1 {
+    @apply text-2xl font-bold text-slate-100 mb-6 mt-0 scroll-mt-20 text-balance;
+  }
+  .doc h2 {
+    @apply text-lg font-bold text-slate-100 mt-12 mb-3 pt-6 border-t border-white/10 scroll-mt-20;
+  }
+  .doc h3 {
+    @apply text-base font-bold text-slate-100 mt-8 mb-2 scroll-mt-20;
+  }
+  .doc p {
+    @apply my-4;
+  }
+  .doc a {
+    @apply text-indigo-400 underline underline-offset-4 decoration-indigo-400/40 hover:text-indigo-300;
+  }
+  .doc ul {
+    @apply my-4 pl-6 list-disc space-y-1;
+  }
+  .doc ol {
+    @apply my-4 pl-6 list-decimal space-y-1;
+  }
+  .doc li > ul,
+  .doc li > ol {
+    @apply my-1;
+  }
+  .doc code {
+    @apply bg-white/5 px-1.5 py-0.5 text-[0.9em] text-slate-200;
+  }
+  .doc pre {
+    @apply my-5 overflow-x-auto border border-white/10 bg-black/40 p-4 text-xs leading-6;
+    overflow-wrap: normal;
+  }
+  .doc pre code {
+    @apply bg-transparent p-0 text-slate-200;
+  }
+  .doc table {
+    @apply my-5 w-full border-collapse text-left text-xs;
+  }
+  .doc th,
+  .doc td {
+    @apply border-b border-white/10 px-3 py-2 align-top;
+  }
+  .doc th {
+    @apply text-slate-100;
+  }
+  .doc img {
+    @apply my-6 h-auto max-w-full border border-white/10;
+  }
 }
